@@ -3,130 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dumay – Split shared costs without the awkward chat</title>
-<meta name="description" content="Dumay keeps track of who paid for what, so housemates, friends and teams settle up in one tap.">
+<title>Dumay Coffee – Freshly roasted beans, delivered on your schedule</title>
+<meta name="description" content="Dumay roasts small batches to order and ships them within 48 hours. Pick your roast, choose how often, pause anytime.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="logo" href="#top"><i></i>Dumay</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
-      <ul id="menu">
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a class="btn btn-primary" href="#start" style="padding:10px 20px;color:#fff">Get Dumay</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="top">
+  <a class="logo" href="#top">dumay</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#roasts">Roasts</a>
+    <a href="#process">Our process</a>
+    <a href="#plans">Plans</a>
+    <a href="#reviews">Reviews</a>
+    <a class="pill" href="#plans">Start subscription</a>
+  </nav>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <h1>Split the bill. Keep the friendship.</h1>
-        <p class="lead">Dumay tracks who paid for what, so housemates, trips and teams settle up in one tap.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#start">Join the waitlist</a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
-        </div>
-        <small>Free for groups of up to 4. No card needed.</small>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Roasted Monday. At your door by Wednesday.</h1>
+      <p>Dumay roasts small batches to order, so every cup tastes like the roaster made it five minutes ago.</p>
+      <div class="actions">
+        <a class="pill pill-pink" href="#roasts">Pick your roast</a>
+        <a class="pill pill-line" href="#process">How we roast</a>
       </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"></div>
+      <div class="bean b1"></div><div class="bean b2"></div><div class="bean b3"></div>
+    </div>
+  </section>
 
-      <div class="demo" role="group" aria-labelledby="demoTitle">
-        <h2 id="demoTitle">Try a split</h2>
-        <div class="field">
-          <label for="total">Total bill ($)</label>
-          <input type="number" id="total" value="120" min="0" step="1">
-        </div>
-        <div class="field">
-          <label for="count"><span>People</span><span id="countOut">4</span></label>
-          <input type="range" id="count" min="2" max="12" value="4">
-        </div>
-        <div class="field">
-          <label for="tip"><span>Tip</span><span id="tipOut">10%</span></label>
-          <input type="range" id="tip" min="0" max="25" value="10">
-        </div>
-        <div class="result" aria-live="polite">
-          <span>Each person pays</span>
-          <strong id="each">$33.00</strong>
-        </div>
-        <div class="people" id="people" aria-hidden="true"></div>
-      </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Small batch</span><span>Ethically sourced</span><span>Roasted to order</span><span>Pause anytime</span>
+      <span>Small batch</span><span>Ethically sourced</span><span>Roasted to order</span><span>Pause anytime</span>
     </div>
   </div>
 
-  <section id="how">
+  <section id="roasts" class="roasts">
     <div class="wrap">
-      <h2>Settled in three steps</h2>
-      <p class="intro">Nobody has to keep a spreadsheet or send a reminder.</p>
-      <div class="steps">
-        <div class="step"><h3>Create a group</h3><p>Add your housemates, travel crew or team with a shared link.</p></div>
-        <div class="step"><h3>Log what you spend</h3><p>Snap a receipt or type an amount. Split it evenly or by exact share.</p></div>
-        <div class="step"><h3>Settle up</h3><p>Dumay works out the fewest payments needed so everyone ends at zero.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" class="features">
-    <div class="wrap">
-      <h2>Built for shared life</h2>
-      <p class="intro">The tools you need to stay fair, without becoming the group accountant.</p>
-      <div class="feat-grid">
-        <div class="feat"><h3>Uneven splits</h3><p>Split by percentage, shares or exact amounts when one person had the extra dessert.</p></div>
-        <div class="feat"><h3>Recurring bills</h3><p>Rent, internet and subscriptions are added automatically each month.</p></div>
-        <div class="feat"><h3>Many currencies</h3><p>Travel across borders and Dumay converts each expense at that day’s rate.</p></div>
-        <div class="feat"><h3>Friendly reminders</h3><p>Gentle nudges go out for you, so you never have to ask twice.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing">
-    <div class="wrap">
-      <h2>Simple pricing</h2>
-      <p class="intro">Start free. Upgrade only when your group grows.</p>
-      <div class="price-grid">
-        <div class="plan">
-          <h3>Free</h3>
-          <div class="amt">$0</div>
-          <ul><li>Groups of up to 4</li><li>Unlimited expenses</li><li>Even and exact splits</li></ul>
-          <a class="btn btn-ghost" href="#start">Start free</a>
+      <h2>Find your roast</h2>
+      <div class="roast-grid">
+        <div class="tabs" role="tablist" aria-label="Roast level">
+          <button role="tab" aria-selected="true" data-roast="light">Light</button>
+          <button role="tab" aria-selected="false" data-roast="medium">Medium</button>
+          <button role="tab" aria-selected="false" data-roast="dark">Dark</button>
         </div>
-        <div class="plan pro">
-          <h3>Plus</h3>
-          <div class="amt">$4 <small>/ month</small></div>
-          <ul><li>Unlimited group size</li><li>Recurring bills</li><li>Receipt scanning</li><li>Multiple currencies</li></ul>
-          <a class="btn btn-primary" href="#start">Try Plus</a>
+        <div class="roast-card" role="tabpanel" aria-live="polite">
+          <div class="swatch" id="swatch"></div>
+          <div>
+            <h3 id="rName">Sunrise</h3>
+            <p id="rDesc"></p>
+            <dl>
+              <div><dt>Tastes like</dt><dd id="rNotes"></dd></div>
+              <div><dt>Origin</dt><dd id="rOrigin"></dd></div>
+              <div><dt>Best for</dt><dd id="rBrew"></dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="faq">
-    <div class="wrap faq">
-      <h2>Questions, answered</h2>
-      <details><summary>Do my friends need an account?</summary><p>No. They can open your group link and view or add expenses as guests. An account is only needed to keep history across groups.</p></details>
-      <details><summary>How does Dumay move money?</summary><p>Dumay records who owes whom. You pay each other using the bank or wallet app you already use, then mark it as paid.</p></details>
-      <details><summary>Can I export my data?</summary><p>Yes. Download any group as a CSV file at any time.</p></details>
-      <details><summary>Is my data private?</summary><p>Only people with your group link can see it, and we never sell your information.</p></details>
+  <section id="process" class="process">
+    <div class="wrap">
+      <h2>From farm to your grinder</h2>
+      <div class="cols">
+        <article><h3>We buy direct</h3><p>We pay farmers above fair-trade prices and share the harvest story on every bag.</p></article>
+        <article><h3>We roast when you order</h3><p>Nothing sits in a warehouse. Your beans go into the drum after you place your order.</p></article>
+        <article><h3>We ship in 48 hours</h3><p>Bags are sealed with a one-way valve so the flavor stays locked in until you open it.</p></article>
+      </div>
     </div>
   </section>
 
-  <section id="start" class="cta">
+  <section id="plans" class="plans">
     <div class="wrap">
-      <h2>Be first to try Dumay</h2>
-      <p>Leave your email and we will send an invite as soon as your spot opens.</p>
+      <h2>Pick how often</h2>
+      <div class="freq" role="group" aria-label="Delivery frequency">
+        <button class="on" data-weeks="1" aria-pressed="true">Weekly</button>
+        <button data-weeks="2" aria-pressed="false">Every 2 weeks</button>
+        <button data-weeks="4" aria-pressed="false">Monthly</button>
+      </div>
+      <div class="plan-grid">
+        <div class="plan"><h3>Solo</h3><p class="amt">$<span data-base="14">14</span><small>/ bag</small></p><p>One 250g bag. Ideal for one daily cup.</p><a class="pill" href="#join">Choose Solo</a></div>
+        <div class="plan hot"><h3>Duo</h3><p class="amt">$<span data-base="25">25</span><small>/ delivery</small></p><p>Two 250g bags. Try two roasts or share with a partner.</p><a class="pill pill-pink" href="#join">Choose Duo</a></div>
+        <div class="plan"><h3>Office</h3><p class="amt">$<span data-base="60">60</span><small>/ delivery</small></p><p>One 1kg bag for the whole team.</p><a class="pill" href="#join">Choose Office</a></div>
+      </div>
+      <p class="note" id="freqNote">Weekly delivery. Pause or cancel anytime.</p>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <div class="wrap">
+      <h2>People who drink it</h2>
+      <div class="quote-box">
+        <blockquote id="quote"></blockquote>
+        <p id="who"></p>
+        <div class="dots" id="dots" role="tablist" aria-label="Choose review"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap">
+      <h2>Get 20% off your first bag</h2>
+      <p>Enter your email and we will send your code.</p>
       <form id="form" novalidate>
-        <label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label>
+        <label for="email" class="sr">Email address</label>
         <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
-        <button class="btn" type="submit">Join the waitlist</button>
+        <button class="pill pill-pink" type="submit">Send my code</button>
       </form>
       <div id="msg" role="status"></div>
     </div>
@@ -134,10 +125,8 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© <span id="year"></span> Dumay. All rights reserved.</span>
-    <span><a href="#">Privacy</a> &nbsp; <a href="#">Terms</a></span>
-  </div>
+  <span>© <span id="year"></span> Dumay Coffee Roasters</span>
+  <span><a href="#">Shipping</a> <a href="#">Privacy</a> <a href="#">Contact</a></span>
 </footer>
 
 <script src="script.js"></script>
