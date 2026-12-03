@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumay – Split shared costs without the awkward chat</title>
+<meta name="description" content="Dumay keeps track of who paid for what, so housemates, friends and teams settle up in one tap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFF7F4; --ink:#0F2A2B; --muted:#4F6667; --line:#C9DDD7;
+  --violet:#5B3FD6; --saffron:#FFB400; --white:#fff;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;margin-bottom:14px}
+h3{font-size:1.25rem;font-weight:700;margin-bottom:6px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font:inherit;font-weight:600;transition:transform .15s,background .15s}
+.btn-primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn-primary:hover{background:#4a31b8;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(239,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.6rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:linear-gradient(90deg,var(--violet) 50%,var(--saffron) 50%);display:inline-block}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero p.lead{font-size:1.25rem;color:var(--muted);margin:22px 0 32px;max-width:34ch}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:var(--muted)}
+
+/* split demo */
+.demo{background:var(--white);border:2px solid var(--ink);border-radius:24px;padding:28px;box-shadow:10px 10px 0 var(--ink)}
+.demo h2{font-size:1.3rem;margin-bottom:18px}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.field input[type=number]{width:100%;font:inherit;font-size:1.4rem;font-weight:700;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.field input[type=range]{width:100%;accent-color:var(--violet)}
+.result{background:var(--ink);color:var(--paper);border-radius:16px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.result strong{font-family:var(--display);font-size:2.2rem;color:var(--saffron);line-height:1}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;min-height:34px}
+.people span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--ink);animation:pop .25s}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* sections */
+section{padding:84px 0}
+.intro{max-width:56ch;color:var(--muted);margin-bottom:44px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.step{padding:28px 28px 28px 0;counter-increment:s}
+.step+.step{padding-left:28px;border-left:2px solid var(--line)}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--saffron);font-family:var(--display);font-weight:800;margin-bottom:16px}
+.step p,.feat p{color:var(--muted)}
+.features{background:var(--ink);color:var(--paper)}
+.features .intro,.features .feat p{color:#A9C4BE}
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px}
+.feat{border-left:4px solid var(--saffron);padding-left:20px}
+.feat:nth-child(even){border-color:#9D88FF}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:760px}
+.plan{background:var(--white);border:2px solid var(--line);border-radius:20px;padding:30px}
+.plan.pro{border-color:var(--violet);border-width:3px}
+.plan .amt{font-family:var(--display);font-size:2.8rem;font-weight:800;margin:8px 0 14px}
+.plan .amt small{font-size:1rem;font-weight:500;color:var(--muted)}
+.plan ul{list-style:none;margin-bottom:24px}
+.plan li{padding:6px 0 6px 26px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--violet);font-weight:800}
+
+/* faq */
+.faq{max-width:760px}
+details{border-bottom:2px solid var(--line);padding:18px 0}
+summary{font-family:var(--display);font-weight:700;font-size:1.15rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted)}
+
+/* cta */
+.cta{background:var(--violet);color:#fff;text-align:center}
+.cta p{max-width:44ch;margin:0 auto 28px;color:#E1DAFF}
+.cta form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta input{font:inherit;padding:14px 20px;border-radius:999px;border:2px solid #fff;min-width:260px;background:#fff;color:var(--ink)}
+.cta .btn{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
+#msg{margin-top:16px;min-height:1.6em;font-weight:600}
+footer{padding:32px 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:820px){
+  .hero-grid,.steps,.feat-grid,.price-grid{grid-template-columns:1fr}
+  .step,.step+.step{padding:24px 0;border-left:0;border-bottom:2px solid var(--line)}
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  section{padding:60px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top"><i></i>Dumay</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul id="menu">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-primary" href="#start" style="padding:10px 20px;color:#fff">Get Dumay</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Split the bill. Keep the friendship.</h1>
+        <p class="lead">Dumay tracks who paid for what, so housemates, trips and teams settle up in one tap.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#start">Join the waitlist</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <small>Free for groups of up to 4. No card needed.</small>
+      </div>
+
+      <div class="demo" role="group" aria-labelledby="demoTitle">
+        <h2 id="demoTitle">Try a split</h2>
+        <div class="field">
+          <label for="total">Total bill ($)</label>
+          <input type="number" id="total" value="120" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="count"><span>People</span><span id="countOut">4</span></label>
+          <input type="range" id="count" min="2" max="12" value="4">
+        </div>
+        <div class="field">
+          <label for="tip"><span>Tip</span><span id="tipOut">10%</span></label>
+          <input type="range" id="tip" min="0" max="25" value="10">
+        </div>
+        <div class="result" aria-live="polite">
+          <span>Each person pays</span>
+          <strong id="each">$33.00</strong>
+        </div>
+        <div class="people" id="people" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Settled in three steps</h2>
+      <p class="intro">Nobody has to keep a spreadsheet or send a reminder.</p>
+      <div class="steps">
+        <div class="step"><h3>Create a group</h3><p>Add your housemates, travel crew or team with a shared link.</p></div>
+        <div class="step"><h3>Log what you spend</h3><p>Snap a receipt or type an amount. Split it evenly or by exact share.</p></div>
+        <div class="step"><h3>Settle up</h3><p>Dumay works out the fewest payments needed so everyone ends at zero.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="wrap">
+      <h2>Built for shared life</h2>
+      <p class="intro">The tools you need to stay fair, without becoming the group accountant.</p>
+      <div class="feat-grid">
+        <div class="feat"><h3>Uneven splits</h3><p>Split by percentage, shares or exact amounts when one person had the extra dessert.</p></div>
+        <div class="feat"><h3>Recurring bills</h3><p>Rent, internet and subscriptions are added automatically each month.</p></div>
+        <div class="feat"><h3>Many currencies</h3><p>Travel across borders and Dumay converts each expense at that day’s rate.</p></div>
+        <div class="feat"><h3>Friendly reminders</h3><p>Gentle nudges go out for you, so you never have to ask twice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="intro">Start free. Upgrade only when your group grows.</p>
+      <div class="price-grid">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="amt">$0</div>
+          <ul><li>Groups of up to 4</li><li>Unlimited expenses</li><li>Even and exact splits</li></ul>
+          <a class="btn btn-ghost" href="#start">Start free</a>
+        </div>
+        <div class="plan pro">
+          <h3>Plus</h3>
+          <div class="amt">$4 <small>/ month</small></div>
+          <ul><li>Unlimited group size</li><li>Recurring bills</li><li>Receipt scanning</li><li>Multiple currencies</li></ul>
+          <a class="btn btn-primary" href="#start">Try Plus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <h2>Questions, answered</h2>
+      <details><summary>Do my friends need an account?</summary><p>No. They can open your group link and view or add expenses as guests. An account is only needed to keep history across groups.</p></details>
+      <details><summary>How does Dumay move money?</summary><p>Dumay records who owes whom. You pay each other using the bank or wallet app you already use, then mark it as paid.</p></details>
+      <details><summary>Can I export my data?</summary><p>Yes. Download any group as a CSV file at any time.</p></details>
+      <details><summary>Is my data private?</summary><p>Only people with your group link can see it, and we never sell your information.</p></details>
+    </div>
+  </section>
+
+  <section id="start" class="cta">
+    <div class="wrap">
+      <h2>Be first to try Dumay</h2>
+      <p>Leave your email and we will send an invite as soon as your spot opens.</p>
+      <form id="form" novalidate>
+        <label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <div id="msg" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Dumay. All rights reserved.</span>
+    <span><a href="#">Privacy</a> &nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+// Split calculator
+const $ = id => document.getElementById(id);
+const colors = ['#FFB400','#9D88FF','#7FD8BE','#FF8A7A','#8EC5FF','#F5E050'];
+function update(){
+  const total = Math.max(0, parseFloat($('total').value) || 0);
+  const n = +$('count').value, tip = +$('tip').value;
+  $('countOut').textContent = n;
+  $('tipOut').textContent = tip + '%';
+  $('each').textContent = '$' + (total * (1 + tip/100) / n).toFixed(2);
+  const box = $('people');
+  if (box.children.length !== n){
+    box.innerHTML = Array.from({length:n},(_,i)=>`<span style="background:${colors[i%colors.length]}">${String.fromCharCode(65+i)}</span>`).join('');
+  }
+}
+['total','count','tip'].forEach(id => $(id).addEventListener('input', update));
+update();
+
+// Mobile menu
+const menu = $('menu'), btn = $('menuBtn');
+btn.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+});
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+
+// Waitlist form
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('email').value.trim(), msg = $('msg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    msg.textContent = 'Enter a valid email address, like you@example.com.';
+    return;
+  }
+  msg.textContent = 'You are on the list. Check ' + email + ' for your invite.';
+  $('form').reset();
+});
+
+$('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
